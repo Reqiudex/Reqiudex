@@ -216,6 +216,56 @@ Tarjeta de contacto digital y página de enlaces con **QR** para *Ensilados Sant
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### Cherry Tech — Sistema de alquileres
+**Alquiler de PCs, servicio técnico y contratos**
+
+Inventario por número de serie, **calendario de alquileres sin cruces** (validado en API y en la base), órdenes de servicio con seguimiento, **contratos .docx/PDF automáticos** con montos en letras, cobros por QR, efectivo y códigos prepago.
+
+`Node.js` `Express` `SQLite` `React` `Vitest`
+
+[Ver demo](https://cherry-demo.cerice360.com)
+
+</td>
+<td width="50%" valign="top">
+
+### CERICE Gaming — Hosting de Minecraft
+**Tienda y panel de servidores de juegos**
+
+Planes y **preventa con cupos**, cobro por QR con comprobante, renovaciones automáticas, panel de cliente y de administración, e integración con **Pelican Panel** (con modo simulado).
+
+`Node.js` `React` `SQLite` `Pelican` `Docker`
+
+[Ver demo](https://gaming-demo.cerice360.com)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ERP Jerusalén S.R.L.
+**ERP para una marmolería**
+
+Ventas, proformas, cortes y sucursales, con **panel del dueño** (ganancias y gastos por negocio en gráficas) y cambio instantáneo de moneda: **Bs, dólar oficial del BCB y dólar paralelo** actualizados al día.
+
+`Node.js` `React` `SQLite` `Vitest` `Docker`
+
+[Ver demo](https://erpj.cerice360.com)
+
+</td>
+<td width="50%" valign="top">
+
+### Proyectos archivados
+**Portafolio terminado, sin mantenimiento**
+
+- [coloso-bot-whatsapp](https://github.com/Reqiudex/coloso-bot-whatsapp): bot de WhatsApp con IA.
+- [ai-solver-universal](https://github.com/Reqiudex/ai-solver-universal): extensión con backend Node y modelos de IA.
+- [generador-contratos-php](https://github.com/Reqiudex/generador-contratos-php): generador de contratos en PHP (2025).
+
+</td>
+</tr>
 </table>
 
 ---
