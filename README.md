@@ -1,10 +1,10 @@
 <!-- Encabezado animado -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Iudex&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Ingeniero%20de%20Sistemas%20%E2%80%A2%20Full%20Stack%20%E2%80%A2%20DevOps%20%E2%80%A2%20IA&descAlignY=60&descSize=18" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Iudex&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Desarrollador%20Full%20Stack%20%E2%80%A2%20DevOps%20%E2%80%A2%20IA&descAlignY=60&descSize=18" width="100%"/>
 
 <div align="center">
 
 <a href="https://cerice360.com">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=36BCF7&center=true&vCenter=true&width=650&lines=Ingeniero+de+Sistemas;Backend+en+Rust%2C+Python+y+TypeScript;Integro+IA+en+productos+reales;Bots+de+IA+y+WhatsApp+masivo+con+la+API+de+Meta;Docker+%C2%B7+Coolify+%C2%B7+Supabase+%C2%B7+Cloudflare;C%C3%B3digo+limpio%2C+probado+y+documentado" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=36BCF7&center=true&vCenter=true&width=650&lines=Desarrollador+Full+Stack+y+DevOps;Backend+en+Rust%2C+Python+y+TypeScript;Integro+IA+en+productos+reales;Bots+de+IA+y+WhatsApp+masivo+con+la+API+de+Meta;Docker+%C2%B7+Coolify+%C2%B7+Supabase+%C2%B7+Cloudflare;C%C3%B3digo+limpio%2C+probado+y+documentado" alt="Typing SVG" />
 </a>
 
 <br/>
@@ -22,7 +22,7 @@
 
 <img align="right" width="360" src="https://raw.githubusercontent.com/Reqiudex/Reqiudex/output/github-contribution-grid-snake-dark.svg" alt="snake" />
 
-- **Ingeniero de Sistemas** con título universitario.
+- **Ingeniería de Sistemas** (UDABOL) — tesis en curso: ERP para Ensilados Santa Cruz.
 - **Diplomado 2026** — sistema de compra-venta, inventario y Kardex (FastAPI + React + PostgreSQL).
 - Diseño y despliego **sistemas completos**: desde la base de datos hasta el servidor y el dominio en producción.
 - Uso la **IA como herramienta de ingeniería**: integro modelos de lenguaje en productos (APIs de LLM, modelos locales con Ollama) y la aplico para acelerar desarrollo, revisión y documentación **sin ceder el control** de las decisiones críticas.
@@ -96,7 +96,7 @@ Plataforma para *Ensilados Santa Cruz*: catálogo, pedidos, **cálculo automáti
 
 `TypeScript` `Supabase` `Docker`
 
-[Repositorio](https://github.com/Reqiudex/Sistema-Flete-Ensilados) · [Demo](https://tesis.cherry.lat)
+[Repositorio](https://github.com/Reqiudex/Sistema-Flete-Ensilados)
 
 </td>
 <td width="50%" valign="top">
