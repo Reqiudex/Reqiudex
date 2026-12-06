@@ -1,0 +1,52 @@
+{
+  "usuario": "Reqiudex",
+  "nombre": "Jorge Luciano Ortubé Flores",
+  "web": "cerice360.com",
+  "zona_horaria": "America/La_Paz",
+
+  "modo": "draft",
+
+  "dias_atras": 7,
+  "etiqueta": "linkedin",
+  "ignorar": ["pagina-amorcito", "Cookies-Hoho", "pokepagina", "CLI-Anything"],
+  "mis_organizaciones": [],
+
+  "demos": {
+    "_ejemplo-nombre-del-repo": "https://ejemplo.cerice360.com"
+  },
+
+  "resumen": {
+    "dia_semana": 1,
+    "minimo": 2,
+    "mostrar_titulos_privados": false
+  },
+
+  "releases": {
+    "incluir_prerelease": false
+  },
+
+  "video": {
+    "activo": true,
+    "segundos": 13,
+    "intro_tarjeta_segundos": 2.5,
+    "ancho": 1280,
+    "alto": 720
+  },
+
+  "programacion": {
+    "minutos_espera": 20,
+    "separacion_horas": 3
+  },
+
+  "max_posts_por_ejecucion": 3,
+
+  "texto": {
+    "modelo_claude": "claude-sonnet-5-5",
+    "min_caracteres": 600,
+    "max_caracteres": 1000,
+    "max_emojis": 3,
+    "hashtags_min": 3,
+    "hashtags_max": 5,
+    "hashtags_base": ["#DesarrolloWeb", "#FullStack", "#Bolivia"]
+  }
+}

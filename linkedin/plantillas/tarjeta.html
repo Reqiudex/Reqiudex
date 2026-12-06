@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+{{FUENTES}}
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 627px; }
+  body {
+    font-family: 'InterKit', 'Inter', system-ui, sans-serif;
+    color: #e8eef8;
+    background-color: #0a1324;
+    background-image:
+      radial-gradient(ellipse 70% 60% at 85% 10%, rgba(47, 124, 246, 0.16), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    position: relative;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .barra {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
+    background: linear-gradient(180deg, #19e0c8 0%, #1fb6d8 45%, #2f6ff0 100%);
+  }
+  .contenido {
+    position: absolute; left: 76px; right: 72px; top: 58px; bottom: 120px;
+    display: flex; flex-direction: column;
+  }
+  .cabecera { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+  .etiqueta {
+    font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #0a1324; background: linear-gradient(90deg, #19e0c8, #3c8cff);
+    padding: 9px 16px 8px; border-radius: 6px; white-space: nowrap;
+  }
+  .repo {
+    font-size: 24px; font-weight: 600; color: #5fe3d3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+  .titulo-caja { flex: 0 1 auto; min-height: 0; overflow: hidden; display: flex; align-items: flex-start; }
+  .titulo {
+    font-size: 58px; line-height: 1.14; font-weight: 800; letter-spacing: -0.02em; color: #ffffff;
+    overflow-wrap: anywhere;
+  }
+  .lista { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .lista div {
+    font-size: 21px; font-weight: 500; color: #b9c6dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lista div::before { content: '›  '; color: #19e0c8; }
+  .datos { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 22px; }
+  .dato {
+    font-size: 22px; font-weight: 600; padding: 10px 18px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.09); color: #d7e1f1;
+    white-space: nowrap;
+  }
+  .mas { color: #3ee08f; }
+  .menos { color: #ff6b7a; }
+  .pie {
+    position: absolute; left: 76px; right: 72px; bottom: 0; height: 96px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .autor { display: flex; flex-direction: column; gap: 4px; }
+  .nombre { font-size: 23px; font-weight: 700; color: #ffffff; }
+  .gh { font-size: 19px; font-weight: 500; color: #8fa3c2; }
+  .fecha { font-size: 19px; font-weight: 500; color: #8fa3c2; }
+</style>
+</head>
+<body>
+  <div class="barra"></div>
+  <div class="contenido">
+    <div class="cabecera">
+      <span class="etiqueta">{{ETIQUETA}}</span>
+      <span class="repo">{{REPO}}</span>
+    </div>
+    <div class="titulo-caja" id="caja"><h1 class="titulo" id="titulo">{{TITULO}}</h1></div>
+    {{LISTA}}
+    <div class="datos">{{DATOS}}</div>
+  </div>
+  <div class="pie">
+    <div class="autor">
+      <span class="nombre">{{NOMBRE}}</span>
+      <span class="gh">github.com/{{USUARIO}}</span>
+    </div>
+    <span class="fecha">{{FECHA}}</span>
+  </div>
+  <script>
+    // Reduce el tamaño del título hasta que entre completo (sin cortes)
+    window.ajustarTitulo = () => {
+      const caja = document.getElementById('caja');
+      const t = document.getElementById('titulo');
+      let tam = 58;
+      while (tam > 28 && t.scrollHeight > caja.clientHeight + 1) {
+        tam -= 2;
+        t.style.fontSize = tam + 'px';
+      }
+      return { tam, cabe: t.scrollHeight <= caja.clientHeight + 1 };
+    };
+  </script>
+</body>
+</html>
