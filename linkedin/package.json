@@ -1,0 +1,22 @@
+{
+  "name": "linkedin-automatizacion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Publica en LinkedIn (vía Postiz) la actividad de GitHub de Reqiudex",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "recolectar": "node recolectar.mjs",
+    "medios": "node medios.mjs",
+    "texto": "node texto.mjs",
+    "publicar": "bash publicar.sh",
+    "todo": "node recolectar.mjs && node medios.mjs && node texto.mjs && bash publicar.sh",
+    "prueba": "node pruebas/prueba_local.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1",
+    "playwright": "1.63.0"
+  }
+}
