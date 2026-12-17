@@ -1,0 +1,5 @@
+# --- Automatización LinkedIn (agregar al .gitignore del repo Reqiudex/Reqiudex) ---
+.env*
+linkedin/out/
+linkedin/node_modules/
+linkedin/pruebas/salida/

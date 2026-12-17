@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Demo de prueba · Panel de inventario</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6fb; color: #1d2433; }
+  header { background: linear-gradient(90deg, #0a1324, #1b3a6b); color: #fff; padding: 80px 64px; }
+  header h1 { margin: 0 0 12px; font-size: 52px; }
+  header p { margin: 0; font-size: 22px; opacity: .85; }
+  section { padding: 56px 64px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 4px 18px rgba(0,0,0,.06); min-height: 160px; }
+  .card h3 { margin-top: 0; color: #1b3a6b; }
+  .banda { background: #19e0c8; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; color: #0a1324; }
+  footer { background: #0a1324; color: #8fa3c2; padding: 60px 64px; font-size: 18px; }
+</style>
+</head>
+<body>
+  <header><h1>Panel de inventario</h1><p>Página de demostración para probar la captura y el video del kit.</p></header>
+  <section><div class="grid">
+    <div class="card"><h3>Productos</h3><p>Listado con búsqueda y filtros.</p></div>
+    <div class="card"><h3>Movimientos</h3><p>Entradas y salidas de almacén.</p></div>
+    <div class="card"><h3>Reportes</h3><p>Exportación a Excel y PDF.</p></div>
+    <div class="card"><h3>Usuarios</h3><p>Roles y permisos.</p></div>
+    <div class="card"><h3>Alertas</h3><p>Stock mínimo por producto.</p></div>
+    <div class="card"><h3>Ajustes</h3><p>Configuración general.</p></div>
+  </div></section>
+  <div class="banda">Sección destacada</div>
+  <section><div class="grid">
+    <div class="card"><h3>Paso 1</h3><p>Registrar el producto.</p></div>
+    <div class="card"><h3>Paso 2</h3><p>Asignar ubicación.</p></div>
+    <div class="card"><h3>Paso 3</h3><p>Controlar movimientos.</p></div>
+  </div></section>
+  <div class="banda" style="background:#3c8cff;color:#fff">Otra sección</div>
+  <footer>Pie de página de la demo · solo para pruebas</footer>
+</body>
+</html>

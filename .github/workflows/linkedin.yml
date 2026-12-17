@@ -1,0 +1,116 @@
+name: LinkedIn · actividad de GitHub
+
+on:
+  schedule:
+    # 09:17 y 18:17 hora de Bolivia (UTC-4) = 13:17 y 22:17 UTC
+    - cron: '17 13 * * *'
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Ensayo: genera imágenes y textos pero no envía nada a Postiz'
+        type: boolean
+        default: false
+      forzar_resumen:
+        description: 'Generar el resumen semanal aunque hoy no sea lunes'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # para guardar linkedin/state/estado.json
+
+concurrency:
+  group: linkedin-publicador
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: linkedin
+    steps:
+      - name: Descargar el repo
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: linkedin/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Buscar PRs y releases
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FORZAR_RESUMEN: ${{ inputs.forzar_resumen && '1' || '0' }}
+        run: node recolectar.mjs
+
+      - name: ¿Hay algo que publicar?
+        id: hay
+        run: echo "posts=$(jq '.posts | length' out/plan.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Instalar Chromium y ffmpeg
+        if: steps.hay.outputs.posts != '0'
+        run: |
+          npx playwright install --with-deps chromium
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Generar tarjetas, capturas y videos
+        if: steps.hay.outputs.posts != '0'
+        run: node medios.mjs
+
+      - name: Redactar textos
+        if: steps.hay.outputs.posts != '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node texto.mjs
+
+      - name: Instalar el CLI de Postiz
+        if: steps.hay.outputs.posts != '0' && !inputs.dry_run
+        run: npm i -g postiz@2
+
+      - name: Enviar a Postiz
+        if: steps.hay.outputs.posts != '0'
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ secrets.POSTIZ_API_URL }}
+          POSTIZ_LINKEDIN_ID: ${{ secrets.POSTIZ_LINKEDIN_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: bash publicar.sh
+
+      - name: Subir imágenes y videos como artifact
+        if: always() && steps.hay.outputs.posts != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: linkedin-medios-${{ github.run_id }}
+          path: |
+            linkedin/out/**/*.png
+            linkedin/out/**/*.mp4
+            linkedin/out/**/texto.txt
+            linkedin/out/plan.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Guardar estado (sin disparar otra ejecución)
+        if: always() && !inputs.dry_run
+        working-directory: .
+        run: |
+          if git diff --quiet -- linkedin/state/estado.json; then
+            echo "Estado sin cambios."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add linkedin/state/estado.json
+          git commit -m "chore(linkedin): actualizar estado de publicaciones [skip ci]"
+          for _ in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 5
+          done
+          echo "No se pudo guardar el estado"; exit 1
